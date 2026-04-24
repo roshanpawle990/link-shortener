@@ -171,17 +171,21 @@ footer{
 
 <script>
 function generate(){
- let url=document.getElementById("url").value;
+ let url = document.getElementById("url").value;
 
  if(!url){
    alert("Enter link");
    return;
  }
 
- let id=btoa(url);
- let short=location.origin+"/step1.html?id="+id;
+ let id = btoa(url);
 
- document.getElementById("result").innerHTML=
+ // 🔥 AUTO PATH FIX (GitHub + Localhost dono me work karega)
+ let base = location.origin + location.pathname.replace("index.html","");
+
+ let short = base + "step1.html?id=" + id;
+
+ document.getElementById("result").innerHTML =
  `<a href="${short}" target="_blank">${short}</a>`;
 }
 </script>
