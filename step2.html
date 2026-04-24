@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Linkly - Final Unlock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #334155;
+            min-height: 150vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Page Indicator */
+        .page-indicator {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-indicator h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .page-indicator .current-step {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Waiting Section */
+        .waiting-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .waiting-section h3 {
+            font-size: 1.4rem;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .waiting-details {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #timer {
+            font-size: 5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .scroll-hint {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+
+        .scroll-hint.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-hint i {
+            font-size: 1.4rem;
+            animation: bounce 2s infinite;
+            display: block;
+            margin-bottom: 8px;
+            color: #3b82f6;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* Continue Button */
+        .continue-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+            margin-top: 30px;
+        }
+
+        .continue-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .continue-title {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        #btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            opacity: 0.7;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+            min-width: 220px;
+        }
+
+        #btn.enabled {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .waiting-section, .countdown-section, .continue-section {
+                padding: 30px 20px;
+            }
+            
+            #timer {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Indicator -->
+        <div class="page-indicator">
+            <h2><i class="fas fa-lock-open"></i> Final Unlock</h2>
+            <div class="current-step">Page 2/2 - Security Check Complete</div>
+        </div>
+
+        <div class="main-content">
+            <!-- Waiting Details -->
+            <section class="waiting-section">
+                <h3><i class="fas fa-shield-check"></i> Secure Redirect Ready</h3>
+                <div class="waiting-details">
+                    Final security scan completed. Your destination link is protected and ready.
+                </div>
+            </section>
+
+            <!-- Countdown -->
+            <section class="countdown-section" id="countdownSection">
+                <div class="countdown-title">
+                    <i class="fas fa-hourglass-half"></i> Waiting
+                </div>
+                <div id="timer">15</div>
+                <div class="scroll-hint" id="scrollHint">
+                    <i class="fas fa-arrow-down"></i>
+                    <div>Scroll for Continue</div>
+                </div>
+            </section>
+
+            <!-- Continue Button -->
+          <section class="continue-section" id="continueSection">
+    <div class="continue-title">
+        <i class="fas fa-hourglass-half"></i> Please wait...
+    </div>
+    
+    <p style="margin-bottom:15px;color:#64748b;">
+        Your link is being prepared. Button will unlock soon.
+    </p>
+    
+    <button id="btn" disabled>
+        <i class="fas fa-lock"></i>
+        <span>Locked</span>
+    </button>
+</section>
+        </div>
+    </div>
+
+    <script>
+        class UnlockPage {
+            constructor() {
+                this.timerEl = document.getElementById('timer');
+                this.btn = document.getElementById('btn');
+                this.scrollHint = document.getElementById('scrollHint');
+                this.continueSection = document.getElementById('continueSection');
+                this.timeLeft = 15;
+                this.init();
+            }
+
+            init() {
+                this.countdown();
+                window.addEventListener('scroll', this.scrollHandler.bind(this));
+                setTimeout(() => this.scrollHint.classList.add('show'), 4000);
+            }
+
+            countdown() {
+                const interval = setInterval(() => {
+                    this.timeLeft--;
+                    this.timerEl.textContent = this.timeLeft;
+                    if (this.timeLeft <= 0) {
+                        clearInterval(interval);
+                        this.enableBtn();
+                    }
+                }, 1000);
+            }
+
+            scrollHandler() {
+                if (window.scrollY > 50) {
+                    this.scrollHint.classList.add('show');
+                }
+            }
+
+            enableBtn() {
+    this.btn.classList.add('enabled');
+    this.btn.disabled = false;
+    
+    this.btn.innerHTML = '<i class="fas fa-check"></i><span>Unlock Link</span>';
+    
+    document.querySelector('.continue-title').innerHTML =
+        '<i class="fas fa-check-circle"></i> Ready!';
+    
+    this.continueSection.classList.add('show');
+    this.continueSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+            go() {
+                const params = new URLSearchParams(location.search);
+                const id = params.get('id');
+                if (id) {
+                    try {
+                        location.href = atob(id);
+                    } catch {
+                        location.href = 'https:';
+                    }
+                } else {
+                    location.href = 'https:/';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const page = new UnlockPage();
+            document.getElementById('btn').onclick = () => page.go();
+        });
+    </script>
+</body>
+</html>
